@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<title>Infosys DSA Mission Tracker</title>
+<style>
+:root{--bg:#f5f3fb;--panel:#fff;--ink:#211d3b;--muted:#77738c;--line:#e8e4f1;--purple:#5541a5;--orange:#ed8747;--green:#18865b;--red:#c94e55;--shadow:0 10px 30px #2920440d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#21183f,#51409b);color:white;padding:30px max(20px,calc((100% - 1180px)/2)) 26px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d5cafa;font-weight:800}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:8px 0}.sub{color:#e3def5;margin:8px 0 0}.pill{border:1px solid #ffffff55;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.wrap{max-width:1180px;margin:24px auto;padding:0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-2px}
+.stat,.panel,.group{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stat{padding:17px}.stat strong{display:block;font-size:27px;line-height:1.2}.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.progress-shell{height:9px;background:#eeeaf6;border-radius:20px;overflow:hidden;margin-top:10px}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),#9b80e8);transition:width .2s}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 16px}.toolbar input,.toolbar select{background:white;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--ink);font:inherit}.toolbar input{flex:1;min-width:220px}
+button{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer}.btn-primary{background:var(--purple);color:white}.btn-light{background:#eeeaf8;color:var(--purple)}.btn-danger{background:#fff0f0;color:var(--red)}
+#groups{display:grid;gap:14px}.group{overflow:hidden}.group-head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 18px;cursor:pointer}.group-title{font-weight:850}.group-meta{font-size:12px;color:var(--muted)}.group-progress{width:110px;height:7px;background:#eeeaf6;border-radius:20px;overflow:hidden}.group-progress i{display:block;height:100%;background:var(--green)}
+.items{border-top:1px solid var(--line)}.item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid #f0edf6}.item:last-child{border-bottom:0}.item:hover{background:#fbfaff}
+.item input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}.name{font-weight:700}.item.done .name{text-decoration:line-through;color:#9894a7}.topic{font-size:11px;color:var(--muted);margin-top:2px}.level{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;background:#f0edfa;color:var(--purple)}.level.easy{background:#e9f7ef;color:#18764d}.level.medium{background:#fff3e7;color:#a45b19}.level.hard{background:#ffeded;color:#b33d48}
+.empty{padding:30px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;text-align:center;padding:28px 10px}
+.note{background:#fff8e9;border:1px solid #f5dfb5;color:#78521d;padding:12px 14px;border-radius:12px;font-size:13px;margin:14px 0}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.item{padding:12px}.group-head{padding:14px}.group-progress{width:70px}}
+@media print{header{background:#21183f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,button{display:none!important}.group{break-inside:avoid}.items[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="eyebrow">Infosys SP & DSE · Exam preparation</div><h1>DSA Mission Tracker</h1><p class="sub">One question at a time. Understand it, solve it, own it.</p></div><div class="pill">Your progress saves automatically</div></div>
+</header>
+<main class="wrap">
+ <section class="stats">
+  <div class="stat"><strong id="total">92</strong><span>QUESTIONS LISTED</span></div>
+  <div class="stat"><strong id="solved">0</strong><span>SOLVED</span></div>
+  <div class="stat"><strong id="remaining">92</strong><span>REMAINING</span></div>
+  <div class="stat"><strong id="percent">0%</strong><span>OVERALL PROGRESS</span><div class="progress-shell"><div class="progress-bar" id="overallBar"></div></div></div>
+ </section>
+ <div class="note"><strong>Quick count check:</strong> The category counts and question names you pasted add up to <strong>92 questions</strong> (14 + 22 + 14 + 8 + 8 + 10 + 4 + 4 + 4 + 4). This tracker includes every question you listed; it does not invent the other 6.</div>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="Search a problem or topic…">
+  <select id="levelFilter"><option value="all">All difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+  <select id="statusFilter"><option value="all">All status</option><option value="done">Solved</option><option value="todo">Not solved</option></select>
+  <button class="btn-light" id="expandAll">Expand all</button><button class="btn-light" id="collapseAll">Collapse all</button>
+  <button class="btn-danger" id="reset">Reset progress</button>
+ </div>
+ <div id="groups"></div>
+ <footer>Progress is stored in this browser using localStorage. Use the same browser/device to continue your tracker.</footer>
+</main>
+<script>
+const sections = [
+["01 · Easy",[
+["Two Sum","Easy"],["Valid Anagram","Easy"],["First Non-Repeating Character","Easy"],["Missing Number","Easy"],["Rotate Array","Easy"],["First Occurrence","Easy"],["Valid Parentheses","Easy"],["Reverse Linked List","Easy"],["Power of Two","Easy"],["Prime Number Check","Easy"],["Remove One Digit to Make the Number Maximum","Easy"],["Maximum Subarray","Easy"],["Remove Duplicates from Sorted Array","Easy"],["House Robber","Easy"]]],
+["02 · Medium",[
+["Longest Substring Without Repeating Characters","Medium"],["Sliding Window Maximum","Medium"],["Subarray Sum Equals K","Medium"],["Nearest Greater Element to the Right","Medium"],["Merge Overlapping Intervals","Medium"],["Minimum Platforms Required","Medium"],["Andy's Vacation: Maximum Happiness","Medium"],["Starting Node of Cycle in a Linked List","Medium"],["Coin Change (Minimum Coins)","Medium"],["0/1 Knapsack","Medium"],["Longest Common Subsequence","Medium"],["Longest Increasing Subsequence","Medium"],["Word Break (Minimum Words)","Medium"],["Subset Sum","Medium"],["Minimum Base with Identical Digits","Medium"],["Number of Islands","Medium"],["Lowest Common Ancestor of a BST","Medium"],["Combination Sum","Medium"],["Koko Eating Bananas","Medium"],["3Sum","Medium"],["Dijkstra Shortest Path","Medium"],["Single Number II","Medium"]]],
+["03 · Hard",[
+["Edit Distance","Hard"],["Gift Packing: Maximise Value Across K Boxes","Hard"],["LIS with a Bitwise Condition","Hard"],["Maximum XOR of a Subset","Hard"],["Xor-Sum Maximisation","Hard"],["Minimum Inversions After XOR-ing with B","Hard"],["Minimise Ugliness of a Binary String","Hard"],["Road Terrain Transformation","Hard"],["RPG Monster Defeat","Hard"],["Heroes vs Villains Battle","Hard"],["Split Array into K Segments (Minimum Cost)","Hard"],["Mountain Array Minimum Removals","Hard"],["Merge k Sorted Lists","Hard"],["Maximum XOR of Two Numbers in an Array","Hard"]]],
+["04 · Nov 22nd Questions",[
+["Stacking Chairs by Colour","Easy"],["Nurse Shift Rotation","Easy"],["Choosing Two Advertising Slots","Medium"],["Arranging a Duet for Two Songbirds","Medium"],["Cutting Strips into Equal Flag Pieces","Medium"],["Maximum Free Coffees","Medium"],["Playing a Frog Game on Lily Pads","Hard"],["Non-Adjacent Monomino Grid Tiling","Hard"]]],
+["05 · Nov 29th Questions",[
+["Hanging Clothes on a Rope","Easy"],["Buying Pastries Before the Rush","Easy"],["Tiling a Hallway","Medium"],["Trimming the Garden Hedge","Medium"],["Keeping the Reactor Stable","Medium"],["Packing Cakes from the Conveyor Belt","Medium"],["Snowplow Across an Icy Grid","Hard"],["Splitting a Song into Chorus and Helm Notes","Hard"]]],
+["06 · Dec 6th Questions",[
+["Painting the Street in Blocks","Easy"],["Arranging the Choir","Easy"],["Two Photos in One Frame","Easy"],["Paying with the Least Change","Medium"],["Spacing the Street Lamps","Medium"],["The Half-Fare Train Pass","Medium"],["Arcade Knockout Credits","Medium"],["Balancing the Canoe","Medium"],["Choosing the Keyframes","Hard"],["Splitting the Bead String","Hard"]]],
+["07 · Dec 13th Questions",[
+["Battery and Phone Charging","Easy"],["Chef and Two Tawas","Medium"],["Phonetic Edit Distance","Hard"],["Drones and Profit Zones","Hard"]]],
+["08 · AIMT - 1 Questions",[
+["Office Coffee Machine","Easy"],["Campus Shuttle Waiting Time","Medium"],["Freelance Gigs with Rest Days","Medium"],["Secret Locker Codes","Hard"]]],
+["09 · AIMT - 2 Questions",[
+["Matching Gift Vouchers","Easy"],["Best Profit Stretch","Medium"],["Gadget Resale with Cooldown","Medium"],["Count Tallest Staircases","Hard"]]],
+["10 · AIMT - 3 Questions",[
+["Seating the Team Together","Easy"],["Stable Temperature Stretches","Medium"],["Painting the Office Cabins","Medium"],["Warehouse Escape","Hard"]]]
+];
+const STORAGE_KEY="infosys-dsa-mission-v1";
+let completed={};
+try{completed=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")||{}}catch(e){completed={}}
+const groups=document.getElementById("groups");
+const all=sections.flatMap((s,si)=>s[1].map((q,qi)=>({id:`${si}-${qi}`,name:q[0],level:q[1],section:s[0]})));
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(completed));}
+function updateStats(){
+ const count=all.filter(q=>completed[q.id]).length, total=all.length, pct=Math.round(count/total*100);
+ document.getElementById("total").textContent=total;
+ document.getElementById("solved").textContent=count;
+ document.getElementById("remaining").textContent=total-count;
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("overallBar").style.width=pct+"%";
+}
+function render(){
+ const term=document.getElementById("search").value.trim().toLowerCase();
+ const level=document.getElementById("levelFilter").value;
+ const status=document.getElementById("statusFilter").value;
+ groups.innerHTML="";
+ let visible=0;
+ sections.forEach((section,si)=>{
+  const questions=section[1].map((q,qi)=>({id:`${si}-${qi}`,name:q[0],level:q[1]}));
+  const filtered=questions.filter(q=>(!term||q.name.toLowerCase().includes(term)||section[0].toLowerCase().includes(term))&&(level==="all"||q.level===level)&&(status==="all"||(status==="done"&&completed[q.id])||(status==="todo"&&!completed[q.id])));
+  if(!filtered.length)return;
+  visible+=filtered.length;
+  const done=questions.filter(q=>completed[q.id]).length;
+  const group=document.createElement("section");group.className="group";
+  const head=document.createElement("div");head.className="group-head";
+  const left=document.createElement("div");
+  left.innerHTML=`<div class="group-title">${section[0]}</div><div class="group-meta">${done}/${questions.length} solved · ${questions.length} questions</div>`;
+  const right=document.createElement("div");right.style.display="flex";right.style.alignItems="center";right.style.gap="10px";
+  const bar=document.createElement("div");bar.className="group-progress";bar.innerHTML=`<i style="width:${done/questions.length*100}%"></i>`;
+  const arrow=document.createElement("span");arrow.textContent="⌄";arrow.style.color="var(--muted)";
+  right.append(bar,arrow);head.append(left,right);
+  const list=document.createElement("div");list.className="items";
+  filtered.forEach(q=>{
+   const row=document.createElement("label");row.className="item"+(completed[q.id]?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!completed[q.id];cb.setAttribute("aria-label","Mark "+q.name+" solved");
+   cb.addEventListener("change",()=>{completed[q.id]=cb.checked;if(!cb.checked)delete completed[q.id];save();render();});
+   const info=document.createElement("div");const name=document.createElement("div");name.className="name";name.textContent=q.name;info.append(name);
+   const topic=document.createElement("div");topic.className="topic";topic.textContent="Question "+(all.findIndex(x=>x.id===q.id)+1);info.append(topic);
+   const badge=document.createElement("span");badge.className="level "+q.level.toLowerCase();badge.textContent=q.level;
+   row.append(cb,info,badge);list.append(row);
+  });
+  head.addEventListener("click",()=>{list.hidden=!list.hidden;arrow.textContent=list.hidden?"›":"⌄"});
+  group.append(head,list);groups.append(group);
+ });
+ if(!visible)groups.innerHTML='<div class="panel empty">No questions match your filters.</div>';
+ updateStats();
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("levelFilter").addEventListener("change",render);
+document.getElementById("statusFilter").addEventListener("change",render);
+document.getElementById("expandAll").addEventListener("click",()=>document.querySelectorAll(".items").forEach(x=>x.hidden=false));
+document.getElementById("collapseAll").addEventListener("click",()=>document.querySelectorAll(".items").forEach(x=>x.hidden=true));
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Reset all solved checkboxes? This cannot be undone.")){completed={};save();render();}});
+render();
+</script>
+</body>
+</html>
